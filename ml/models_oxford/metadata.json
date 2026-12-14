@@ -1,0 +1,72 @@
+{
+  "dataset": "Oxford Battery Degradation Dataset 1",
+  "training_date": "2026-12-14",
+  "source_batteries": [
+    "Cell1",
+    "Cell2",
+    "Cell3",
+    "Cell4",
+    "Cell5",
+    "Cell6",
+    "Cell7",
+    "Cell8"
+  ],
+  "held_out_test_batteries": [
+    "Cell5",
+    "Cell6"
+  ],
+  "feature_columns": [
+    "cycle_index",
+    "temp_c",
+    "c_rate"
+  ],
+  "target_column": "retention_pct",
+  "feature_ranges": {
+    "cycle_index": {
+      "min": 0.0,
+      "max": 8200.0
+    },
+    "temp_c": {
+      "min": 40.24412404839234,
+      "max": 41.66066386282306
+    },
+    "c_rate": {
+      "min": 0.9982447122859048,
+      "max": 1.4752271418806788
+    }
+  },
+  "nasa_reference_life_cycles": 7400.0,
+  "reference_life_basis": "median observed cycle to 70% across Oxford cells",
+  "model_params": {
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "min_child_weight": 20,
+    "reg_lambda": 1.0,
+    "subsample": 0.9,
+    "random_state": 42,
+    "n_jobs": 1,
+    "alphas": {
+      "low": 0.1,
+      "mid": 0.5,
+      "high": 0.9
+    },
+    "monotone_constraints": "(-1,-1,-1)"
+  },
+  "evaluation": {
+    "mae_mid": 0.26,
+    "rmse_mid": 0.343,
+    "mae_train_mean": 4.97,
+    "mae_linear_regression": 0.864,
+    "band_coverage": 0.923,
+    "band_mean_width": 1.352,
+    "test_rows": 91,
+    "train_rows": 426
+  },
+  "sanity_checks": {
+    "ordering": true,
+    "bounds": true,
+    "monotonic_in_cycles": true,
+    "deterministic": true
+  }
+}

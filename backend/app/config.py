@@ -56,7 +56,7 @@ MODEL_DIR: Final = Path(__file__).resolve().parent / "models"
 # A real EV pack is assumed to last this many full cycles down to 70 percent.
 # Lab cells fade in a couple of hundred cycles, so this rescales them onto the
 # lab axis. It is the single biggest assumption in the whole model.
-EV_REFERENCE_CYCLE_LIFE: Final = 1500
+EV_REFERENCE_CYCLE_LIFE: Final = 7400
 
 # Health lost per calendar year no matter how little the car is driven. The
 # lab data has no calendar aging, so this is added by hand.
@@ -64,15 +64,19 @@ CALENDAR_LOSS_PCT_PER_YEAR: Final = 1.0
 
 # Ambient temperature we assume for each climate answer, in Celsius. Clipped
 # to the training range before the model sees it.
-CLIMATE_TEMP_C: Final = {"hot_humid": 35, "moderate": 25, "cold": 10}
+# Oxford lab temperatures are 40.2–41.7 C, so moderate/cold controls are
+# clipped to the trained range; hot_humid is the worst case in the lab band.
+CLIMATE_TEMP_C: Final = {"hot_humid": 41.7, "moderate": 40.5, "cold": 40.2}
 
 # Charge stress proxy per habit: discharge C-rate min, median and max from the
 # training data. The lab varied discharge current, not charging, so this stands
 # in for charge stress. Recompute these if the training set changes.
+# Oxford discharge C-rate varies from 1.0 to 1.48. Map buyer habits to
+# slow/mixed/fast points inside that measured range.
 CHARGE_C_RATE: Final = {
-    "mostly_slow": 0.409,
-    "mixed": 0.930,
-    "mostly_fast": 1.988,
+    "mostly_slow": 1.0,
+    "mixed": 1.1,
+    "mostly_fast": 1.48,
 }
 
 # Distance per year used for the remaining-life projection when age is zero.

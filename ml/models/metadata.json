@@ -1,61 +1,42 @@
 {
-  "dataset": "NASA Ames Prognostics Center of Excellence, Li-ion Battery Aging Datasets",
-  "source_url": "https://c3.nasa.gov/dashlink/resources/133/",
-  "batteries_used": [
-    "B0005",
-    "B0006",
-    "B0007",
-    "B0018",
-    "B0025",
-    "B0026",
-    "B0027",
-    "B0028",
-    "B0029",
-    "B0030",
-    "B0031",
-    "B0032"
+  "dataset": "Oxford Battery Degradation Dataset 1",
+  "training_date": "2026-12-14",
+  "source_batteries": [
+    "Cell1",
+    "Cell2",
+    "Cell3",
+    "Cell4",
+    "Cell5",
+    "Cell6",
+    "Cell7",
+    "Cell8"
   ],
-  "train_batteries": [
-    "B0005",
-    "B0006",
-    "B0025",
-    "B0026",
-    "B0027",
-    "B0028",
-    "B0029",
-    "B0030",
-    "B0032"
+  "held_out_test_batteries": [
+    "Cell5",
+    "Cell6"
   ],
-  "test_batteries": [
-    "B0007",
-    "B0018",
-    "B0031"
-  ],
-  "rows": 908,
   "feature_columns": [
     "cycle_index",
     "temp_c",
     "c_rate"
   ],
+  "target_column": "retention_pct",
   "feature_ranges": {
     "cycle_index": {
-      "min": 1.0,
-      "max": 168.0
+      "min": 0.0,
+      "max": 8200.0
     },
     "temp_c": {
-      "min": 24.0,
-      "max": 43.0
+      "min": 40.24412404839234,
+      "max": 41.66066386282306
     },
     "c_rate": {
-      "min": 0.4089454007977248,
-      "max": 1.9882514905788815
+      "min": 0.9982447122859048,
+      "max": 1.4752271418806788
     }
   },
-  "target": "retention_pct",
-  "nasa_reference_life_cycles": 135.5,
-  "rated_capacity_ah": 2.0,
-  "split": "by battery, never by row",
-  "model_type": "XGBoost quantile regression",
+  "nasa_reference_life_cycles": 7400.0,
+  "reference_life_basis": "median observed cycle to 70% across Oxford cells",
   "model_params": {
     "n_estimators": 300,
     "learning_rate": 0.05,
@@ -73,31 +54,19 @@
     "monotone_constraints": "(-1,-1,-1)"
   },
   "evaluation": {
-    "mae_mid": 5.266,
-    "rmse_mid": 6.668,
-    "mae_train_mean": 7.817,
-    "mae_linear_regression": 4.305,
-    "band_coverage": 0.397,
-    "band_mean_width": 8.599,
-    "test_rows": 340
+    "mae_mid": 0.26,
+    "rmse_mid": 0.343,
+    "mae_train_mean": 4.97,
+    "mae_linear_regression": 0.864,
+    "band_coverage": 0.923,
+    "band_mean_width": 1.352,
+    "test_rows": 91,
+    "train_rows": 426
   },
-  "training_date": "2026-12-14 10:58",
-  "library_versions": {
-    "numpy": "2.2.6",
-    "pandas": "2.3.1",
-    "scipy": "1.15.3",
-    "scikit-learn": "1.7.2",
-    "xgboost": "2.1.3",
-    "joblib": "1.5.1",
-    "matplotlib": "3.10.8",
-    "python": "3.10.10"
-  },
-  "limitations": [
-    "Lab data on small 18650 cells, not fleet vehicles",
-    "Accelerated aging: cells were cycled hard, so cycles do not map one to one to real driving",
-    "No calendar aging term: a parked car still ages and this model does not see that",
-    "Cold-temperature cells (4 C) were excluded: their discharge logs contain unexplained low-capacity runs",
-    "Discharge current is used as a stress proxy, so charging habit effects are not learned directly",
-    "Predictions outside the training ranges are clipped, not extrapolated"
-  ]
+  "sanity_checks": {
+    "ordering": true,
+    "bounds": true,
+    "monotonic_in_cycles": true,
+    "deterministic": true
+  }
 }
