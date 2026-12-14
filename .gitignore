@@ -1,0 +1,41 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# node
+node_modules/
+.next/
+out/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# data (do not commit big raw datasets)
+ml/data/raw/
+ml/data/processed/*.csv
+ml/colab_prompt.txt
+ml/train_prompt_local.txt
+
+
+# os and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+#docs
+docs/colab-ml-prompt.md
+docs/design-principles.md
+docs/implementation-details.md
+docs/design.md
+docs/master-prompt-all-in-one.md
+docs/master-prompt.md
+docs/prd.md
+docs/prompts.md
+docs/train_prompt_local.txt
