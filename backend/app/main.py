@@ -1,6 +1,7 @@
 """The FastAPI app: CORS, routers and one readable 500 handler."""
 
 import os
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -8,11 +9,21 @@ from fastapi.responses import JSONResponse
 
 from app.config import DEFAULT_ALLOWED_ORIGINS, MODEL_VERSION
 from app.routes import health, predict
+from app.services import soh_model
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Load the models once at startup, so the first buyer does not pay for it."""
+    soh_model.load_at_startup()
+    yield
+
 
 app = FastAPI(
     title="VoltCheck API",
     description="Battery health, real-world range and a price verdict for used EVs.",
     version=MODEL_VERSION,
+    lifespan=lifespan,
 )
 
 
