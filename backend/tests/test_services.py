@@ -102,7 +102,13 @@ def test_remaining_life_is_projected_for_a_healthy_pack():
 
 def test_remaining_life_is_zero_when_the_pack_is_done():
     model = soh_model.get_model()
-    finished = make_payload(battery_kwh=10, age_years=15, km_driven=400_000)
+    finished = make_payload(
+        battery_kwh=10,
+        age_years=15,
+        km_driven=400_000,
+        charging_habit="mostly_fast",
+        climate="hot_humid",
+    )
 
     assert model.predict_mid(finished) <= config.RETIREMENT_THRESHOLD_PCT
     assert model.remaining_life(finished) == (0.0, 0)
