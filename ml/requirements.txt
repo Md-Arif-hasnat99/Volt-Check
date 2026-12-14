@@ -1,0 +1,12 @@
+# Training environment for ml/notebooks/train_soh.ipynb
+numpy==2.2.6
+pandas==2.3.1
+scipy==1.15.3
+scikit-learn==1.7.2
+xgboost==2.1.3
+joblib==1.5.1
+matplotlib==3.10.8
+
+# Notebook runner (optional, only needed to execute the notebook headless)
+nbconvert==7.16.6
+nbclient==0.10.2
