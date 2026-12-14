@@ -1,5 +1,7 @@
 """Contract tests for the API surface (docs/test.md section 3)."""
 
+import time
+
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -122,3 +124,15 @@ def test_bad_enum_and_missing_field_are_rejected():
 def test_cors_allows_the_local_frontend():
     response = client.get("/health", headers={"Origin": "http://localhost:3000"})
     assert response.headers["access-control-allow-origin"] == "http://localhost:3000"
+
+
+def test_warm_response_is_fast():
+    """The first call pays for loading the models. The next ones must not."""
+    client.post("/predict", json=VALID_BODY)
+
+    started = time.perf_counter()
+    response = client.post("/predict", json=VALID_BODY)
+    elapsed = time.perf_counter() - started
+
+    assert response.status_code == 200
+    assert elapsed < 1.0, f"warm request took {elapsed:.2f}s"
