@@ -32,10 +32,11 @@ MODEL_PARAMS = {
     "n_jobs": 1,  # deterministic
 }
 
-# A battery cannot get healthier as it ages. Enforce that in the booster:
-# -1 on cycle_index means "prediction cannot go up when the cycle count rises".
-# XGBoost reads one value per column, in FEATURE_COLUMNS order.
-MONOTONE_CONSTRAINTS = "(-1,0,0)"
+# A battery cannot get healthier as it ages, hotter or harder-worked. Enforce
+# that in the booster: -1 means "prediction cannot go up when this feature
+# rises". XGBoost reads one value per column, in FEATURE_COLUMNS order, so this
+# is cycle_index, temp_c, c_rate. docs/test.md section 1 asks for all three.
+MONOTONE_CONSTRAINTS = "(-1,-1,-1)"
 
 
 def make_quantile_model(alpha: float) -> XGBRegressor:
